@@ -1,405 +1,257 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ومضة — Wamda | مختبر الأفكار الذكية</title>
-
-  <!-- Mobile PWA Meta Tags -->
-  <meta name="theme-color" content="#0b1120" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ومضة — Wamda</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Wamda" />
-  <meta name="mobile-web-app-capable" content="yes" />
-
-  <!-- Inline SVG App Icon & Favicon (100% Offline, Zero External Assets) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M72 22L36 72h26l-6 34 36-50H66l6-34z' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M101 32L51 101h36l-8 47 50-69H93l8-47z' fill='%23ffffff'/%3E%3C/svg%3E" />
-
+  <meta name="apple-mobile-web-app-title" content="ومضة" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <link rel="icon" type="image/png" href="./icon-512.png" />
   <style>
-    /* =========================================================================
-       1. DESIGN TOKENS & THEMES (100% OFFLINE SYSTEM FONTS & NATIVE CSS)
-       ========================================================================= */
     :root {
-      --bg: #070c18;
-      --bg-glow: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.16), transparent 45%),
-                 radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.10), transparent 40%);
-      --surface: rgba(15, 23, 42, 0.84);
-      --card: rgba(23, 32, 51, 0.88);
-      --card-hover: rgba(30, 41, 59, 0.96);
-      --input: rgba(11, 17, 32, 0.92);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(148, 163, 184, 0.30);
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
       --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --primary: #6366f1;
-      --primary-2: #4f46e5;
-      --primary-soft: rgba(99, 102, 241, 0.18);
-      --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.16);
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
       --green: #10b981;
-      --green-soft: rgba(16, 185, 129, 0.16);
-      --blue: #38bdf8;
-      --blue-soft: rgba(56, 189, 248, 0.15);
+      --green-soft: rgba(16, 185, 129, 0.15);
       --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
       --radius: 16px;
-      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
     }
 
-    [data-theme="light"] {
-      --bg: #f1f5f9;
-      --bg-glow: radial-gradient(circle at 15% 0%, rgba(79, 70, 229, 0.08), transparent 45%),
-                 radial-gradient(circle at 85% 10%, rgba(217, 119, 6, 0.06), transparent 40%);
-      --surface: rgba(255, 255, 255, 0.90);
-      --card: rgba(255, 255, 255, 0.96);
-      --card-hover: #ffffff;
-      --input: #f8fafc;
-      --border: rgba(15, 23, 42, 0.10);
-      --border-strong: rgba(15, 23, 42, 0.20);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --primary: #4f46e5;
-      --primary-2: #4338ca;
-      --primary-soft: rgba(79, 70, 229, 0.11);
-      --gold: #d97706;
-      --gold-soft: rgba(217, 119, 6, 0.12);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.12);
-      --blue: #0284c7;
-      --blue-soft: rgba(2, 132, 199, 0.12);
-      --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, 0.10);
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      font-family: var(--font);
-      background-color: var(--bg);
-      background-image: var(--bg-glow);
-      background-attachment: fixed;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.55;
-      padding-bottom: calc(82px + env(safe-area-inset-bottom));
-      transition: background-color 0.2s ease, color 0.2s ease;
+      line-height: 1.5;
+      padding-bottom: 72px;
     }
-
-    button, input, textarea, select { font-family: inherit; color: inherit; }
-    button { cursor: pointer; border: none; background: none; transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease; }
-    button:active { transform: scale(0.96); }
 
     .container {
-      width: 100%;
-      max-width: 1200px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding-inline: 14px;
+      padding: 16px;
     }
 
-    /* =========================================================================
-       2. GLASSMORPHIC HEADER
-       ========================================================================= */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding-top: calc(10px + env(safe-area-inset-top));
-      padding-bottom: 10px;
-    }
-
-    .header-inner {
+    /* Header */
+    header {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--gold));
-      color: #fff;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1.5px solid rgba(245, 158, 11, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
-      font-weight: 900;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      font-size: 22px;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.18);
     }
 
-    .brand-title {
-      font-size: 1.08rem;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      letter-spacing: -0.01em;
     }
 
-    .pill-count {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-
-    .status-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-
-    .chip {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--input);
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .chip.ok { border-color: rgba(16, 185, 129, 0.38); color: var(--green); background: var(--green-soft); }
-    .chip.warn { border-color: rgba(245, 158, 11, 0.42); color: var(--gold); background: var(--gold-soft); }
-    .chip.info { border-color: rgba(56, 189, 248, 0.38); color: var(--blue); background: var(--blue-soft); }
 
     .header-actions {
       display: flex;
-      align-items: center;
-      gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .btn-ghost {
-      padding: 7px 11px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text);
+    .pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      min-height: 36px;
-    }
-
-    .btn-ghost:hover { border-color: var(--primary); background: var(--card-hover); }
-
-    .btn-lang {
-      background: var(--primary-soft);
-      border-color: rgba(99, 102, 241, 0.45);
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    .btn-install {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 3px 12px rgba(99, 102, 241, 0.35);
-    }
-
-    /* =========================================================================
-       3. QUICK CAPTURE CARD
-       ========================================================================= */
-    .capture-card {
-      margin-top: 16px;
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1.5px solid var(--border-strong);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .capture-row {
-      display: flex;
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .capture-input {
-      flex: 1;
-      background: var(--input);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.98rem;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 600;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
-    .capture-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
     }
 
-    .capture-input.err { border-color: var(--red); animation: shake 0.32s ease; }
+    .dot.offline { background: var(--accent); }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25%, 75% { transform: translateX(-5px); }
-      50% { transform: translateX(5px); }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn-save {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #ffffff;
-      padding: 0 20px;
-      min-height: 46px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+    button:active { transform: scale(0.97); }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-    }
-
-    .btn-save:hover { filter: brightness(1.08); }
-
-    .inline-err {
-      display: none;
-      color: var(--red);
-      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
       font-weight: 700;
-      margin-top: 7px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .inline-err.show { display: block; }
+    .btn:hover { background: #263348; }
 
-    .capture-meta-bar {
-      margin-top: 12px;
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      border: none;
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-indigo {
+      background: var(--indigo-soft);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 9px;
+    }
+
+    /* Capture Box */
+    .capture-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .input-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
     }
 
-    .toggle-details-btn {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: var(--primary-soft);
+    input[type="text"], textarea, select {
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
     }
 
-    .capture-grid {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    #ideaTitle {
+      flex: 1;
+      min-width: 220px;
+      font-weight: 600;
+    }
+
+    #ideaDesc {
+      width: 100%;
+      margin-top: 10px;
+      min-height: 64px;
+      resize: vertical;
+      font-size: 0.88rem;
+    }
+
+    .meta-grid {
       display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: 12px;
-      align-items: start;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     .field-group label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
     }
 
-    .control {
+    input[type="range"] {
       width: 100%;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 0.84rem;
-      outline: none;
-    }
-
-    .control:focus { border-color: var(--primary); }
-
-    .notes-wrap {
-      margin-top: 10px;
-      display: none;
-    }
-
-    .notes-wrap.open { display: block; }
-
-    .score-box {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
+      accent-color: var(--accent);
       cursor: pointer;
     }
 
-    .score-summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    /* =========================================================================
-       4. DESKTOP TOP TABS & FILTERS
-       ========================================================================= */
+    /* Stats + Tabs */
     .toolbar {
-      margin-top: 18px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
-    .desktop-tabs {
+    .tabs {
       display: inline-flex;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 4px;
@@ -407,169 +259,142 @@
     }
 
     .tab-btn {
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.83rem;
       font-weight: 700;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--surface-2);
+      color: var(--accent);
     }
 
-    .search-group {
+    .filters {
       display: flex;
-      align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
       flex: 1;
       justify-content: flex-end;
     }
 
-    .filters-row {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+    #searchInput {
+      min-width: 170px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
     }
 
-    .pills-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+    #filterCat {
+      padding: 8px 10px;
+      font-size: 0.84rem;
     }
 
-    .filter-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .filter-pill.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    /* =========================================================================
-       5. VIEWS: CARDS, KANBAN (4 COLS), PRIORITY MATRIX (2x2)
-       ========================================================================= */
-    .main-view { margin-top: 14px; }
-
+    /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 13px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
 
     .idea-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 11px;
-      transition: border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+      gap: 10px;
+      position: relative;
     }
 
-    .idea-card:hover {
-      border-color: var(--primary);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow);
-    }
-
-    .idea-card.pinned { border-color: var(--gold); }
-    .idea-card.just-added { animation: popNew 1.3s ease; }
-
-    @keyframes popNew {
-      0% { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
-      100% { border-color: var(--border); box-shadow: none; }
+    .idea-card.pinned {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--surface));
     }
 
     .card-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .badge {
-      font-size: 0.71rem;
+    .score-badge {
+      font-size: 0.78rem;
       font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .score-badge.high {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
     }
 
-    .b-cat { background: var(--primary-soft); color: var(--primary); }
-    .b-high { background: var(--gold-soft); color: var(--gold); }
-    .b-mid { background: var(--green-soft); color: var(--green); }
-    .b-low { background: var(--input); color: var(--text-muted); border: 1px solid var(--border); }
-
-    .card-title { font-size: 1rem; font-weight: 800; line-height: 1.45; }
-    .card-notes { font-size: 0.83rem; color: var(--text-muted); white-space: pre-wrap; }
-    .card-meta { font-size: 0.7rem; color: var(--text-dim); display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .card-foot {
+    .card-footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
       padding-top: 10px;
       border-top: 1px solid var(--border);
+    }
+
+    .date-text {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
-    .status-sel {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      outline: none;
-    }
-
-    .card-acts { display: flex; align-items: center; gap: 4px; }
-
-    .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: var(--input);
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-    }
-
-    .icon-btn:hover { border-color: var(--border-strong); }
-    .icon-btn.pin-on { background: var(--gold-soft); color: var(--gold); }
-    .icon-btn.del:hover { background: var(--red-soft); color: var(--red); }
-
-    /* Kanban 4 Columns */
+    /* Kanban */
     .kanban-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
     }
 
     .kanban-col {
@@ -577,1420 +402,754 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px;
-      min-height: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      min-height: 260px;
     }
 
-    .kanban-col.drag-over {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .kanban-head {
+    .kanban-col h3 {
+      margin: 0 0 12px;
+      font-size: 0.92rem;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      padding-bottom: 9px;
+      align-items: center;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
-      font-weight: 800;
     }
 
-    .k-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
+    .kanban-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      cursor: grab;
+      gap: 10px;
     }
 
-    .k-card:active { cursor: grabbing; }
-
-    .k-arrows {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-top: 7px;
-      border-top: 1px dashed var(--border);
+    /* Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
 
-    .arrow-btn {
-      padding: 5px 9px;
-      border-radius: 7px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .arrow-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    /* Priority Matrix (2x2) */
-    .matrix-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+    @media (max-width: 680px) {
+      .matrix-grid { grid-template-columns: 1fr; }
     }
 
     .matrix-box {
-      position: relative;
-      height: 430px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 14px;
-      overflow: hidden;
-      background: var(--input);
-      margin-top: 12px;
-      direction: ltr;
-    }
-
-    .quads {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
-    }
-
-    .quad {
-      border: 1px dashed var(--border);
-      padding: 10px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
-    }
-
-    .q-win { background: rgba(16, 185, 129, 0.08); }
-    .q-major { background: rgba(99, 102, 241, 0.08); }
-    .q-fill { background: rgba(245, 158, 11, 0.05); }
-    .q-skip { background: rgba(239, 68, 68, 0.05); }
-
-    .q-lbl {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .q-win .q-lbl { color: var(--green); border-color: rgba(16, 185, 129, 0.45); }
-
-    .dot {
-      position: absolute;
-      transform: translate(-50%, 50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--card);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-      z-index: 5;
-    }
-
-    .dot:hover { transform: translate(-50%, 50%) scale(1.22); z-index: 20; }
-
-    .dot-tip {
-      position: absolute;
-      bottom: 122%;
-      left: 50%;
-      transform: translateX(-50%);
       background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 5px 10px;
-      border-radius: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      white-space: nowrap;
-      max-width: 220px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      opacity: 0;
-      pointer-events: none;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 180px;
     }
 
-    .dot:hover .dot-tip { opacity: 1; }
+    .matrix-box.gold { border-color: rgba(16, 185, 129, 0.55); }
+    .matrix-box.big { border-color: rgba(99, 102, 241, 0.55); }
+    .matrix-box.quick { border-color: rgba(245, 158, 11, 0.55); }
 
-    .matrix-axes {
+    .matrix-box h3 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+    }
+
+    .matrix-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
       display: flex;
       justify-content: space-between;
-      margin-top: 10px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    /* =========================================================================
-       6. MOBILE BOTTOM NAVIGATION BAR
-       ========================================================================= */
-    .mobile-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      inset-inline: 0;
-      z-index: 45;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      padding: 6px 10px calc(8px + env(safe-area-inset-bottom));
-    }
-
-    .mobile-nav-inner {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .m-tab {
-      display: flex;
-      flex-direction: column;
+      gap: 8px;
       align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 6px 4px;
-      border-radius: 12px;
-      font-size: 0.72rem;
+    }
+
+    /* Footer Bar */
+    .backup-bar {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #10b981;
+      color: #052e16;
       font-weight: 800;
-      color: var(--text-muted);
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 1000;
+      font-size: 0.86rem;
     }
 
-    .m-tab.active {
-      background: var(--primary-soft);
-      color: var(--primary);
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
-    .m-tab-icon { font-size: 1.15rem; line-height: 1; }
-
-    /* =========================================================================
-       7. MODALS, TOAST & EMPTY STATE
-       ========================================================================= */
-    .modal-bg {
+    /* Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 70;
-      background: rgba(2, 6, 23, 0.76);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 999;
     }
 
-    .modal-bg.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-box {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
+    .modal {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .install-step {
-      background: var(--input);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.84rem;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
     }
 
-    .install-step h4 { font-size: 0.9rem; font-weight: 800; color: var(--primary); }
+    .modal h3 { margin-top: 0; }
+    .modal ol { padding-inline-start: 20px; color: var(--muted); font-size: 0.88rem; }
+    .modal li { margin-bottom: 6px; }
 
-    .toast {
-      position: fixed;
-      bottom: calc(82px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      z-index: 90;
-      background: var(--green);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .empty {
+    .empty-state {
       text-align: center;
-      padding: 44px 18px;
-      background: var(--card);
-      border: 1px dashed var(--border-strong);
+      padding: 42px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
       border-radius: var(--radius);
-      color: var(--text-muted);
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 1024px) {
-      .kanban-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 720px) {
-      .desktop-tabs { display: none; }
-      .mobile-nav { display: block; }
-      .capture-grid { grid-template-columns: 1fr; }
-      .kanban-grid { grid-template-columns: 1fr; }
-      .capture-row { flex-direction: column; }
-      .search-group { justify-content: stretch; }
-      .search-group input { flex: 1; }
-      .matrix-box { height: 340px; }
-      .hide-sm { display: none; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header class="header">
-    <div class="container header-inner">
+  <div class="container">
+    <header>
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div class="brand-logo">⚡</div>
         <div>
-          <div class="brand-title">
-            <span id="txt-brand">ومضة</span>
-            <span id="ideas-count" class="pill-count">0</span>
-          </div>
-          <div class="status-row">
-            <span id="storage-badge" class="chip info">IndexedDB</span>
-            <span id="net-badge" class="chip ok">متصل</span>
-          </div>
+          <h1 id="appName">ومضة — Wamda</h1>
+          <p id="appSub">مختبر الأفكار الذكية • أوفلاين 100%</p>
         </div>
       </div>
 
       <div class="header-actions">
-        <button type="button" id="lang-btn" class="btn-ghost btn-lang" onclick="toggleLang()">FR / عربي</button>
-        <button type="button" id="install-btn" class="btn-ghost btn-install" onclick="handleInstallClick()">📲 <span id="txt-install">تثبيت التطبيق</span></button>
-        <button type="button" class="btn-ghost" onclick="exportJSON()" title="JSON">⬇️ <span class="hide-sm">JSON</span></button>
-        <label class="btn-ghost" style="cursor:pointer;" title="Import JSON">
-          ⬆️ <span class="hide-sm" id="txt-import">استيراد</span>
-          <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
-        </label>
-        <button type="button" class="btn-ghost" onclick="exportMarkdown()" title="Markdown">📝 <span class="hide-sm">MD</span></button>
-        <button type="button" id="theme-btn" class="btn-ghost" onclick="toggleTheme()" aria-label="Theme">☀️</button>
+        <span class="pill" id="netPill">
+          <span class="dot" id="netDot"></span>
+          <span id="netText">متصل</span>
+        </span>
+        <span class="pill" id="countPill">0 أفكار</span>
+        <button class="btn btn-indigo" id="langBtn" type="button">FR</button>
+        <button class="btn btn-primary" id="installBtn" type="button">📲 تثبيت</button>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="container">
-    <!-- Quick Capture Bar -->
+    <!-- Fast Capture Form -->
     <section class="capture-card">
-      <form id="capture-form" onsubmit="handleCaptureSubmit(event)" novalidate>
-        <div class="capture-row">
-          <input type="text" id="idea-title" class="capture-input" autocomplete="off" />
-          <button type="button" id="save-btn" class="btn-save" onclick="saveNewIdea()">حفظ الفكرة +</button>
+      <form id="ideaForm">
+        <div class="input-row">
+          <input type="text" id="ideaTitle" placeholder="اكتب فكرتك هنا بسرعة قبل ما تطير..." autocomplete="off" required />
+          <button type="submit" class="btn btn-primary" id="saveBtn">حفظ الفكرة +</button>
         </div>
-        <div id="capture-err" class="inline-err"></div>
-
-        <div class="capture-meta-bar">
-          <button type="button" id="toggle-notes-btn" class="toggle-details-btn" onclick="toggleNotesInput()">+ إضافة تفاصيل / ملاحظات</button>
-          <span id="live-score-inline" class="badge b-mid">70 / 100</span>
-        </div>
-
-        <div id="notes-wrap" class="notes-wrap">
-          <textarea id="idea-notes" class="control" rows="2"></textarea>
-        </div>
-
-        <div class="capture-grid">
+        <textarea id="ideaDesc" placeholder="تفاصيل إضافية، مشكلة تحلها، أو خطوة أولى (اختياري)..."></textarea>
+        <div class="meta-grid">
           <div class="field-group">
-            <label for="idea-cat" id="lbl-cat">التصنيف</label>
-            <select id="idea-cat" class="control"></select>
+            <label for="ideaCat" id="lblCat">التصنيف</label>
+            <select id="ideaCat">
+              <option value="tech">تقنية / SaaS</option>
+              <option value="business">مشروع / بيزنس</option>
+              <option value="content">محتوى / إبداع</option>
+              <option value="personal">شخصي / يومي</option>
+            </select>
           </div>
-
-          <div class="score-box">
-            <div class="slider-row">
-              <span id="lbl-impact" style="min-width:96px;">الأثر / القيمة</span>
-              <input type="range" id="idea-impact" min="1" max="10" value="8" oninput="updateLiveScore()" />
-              <span id="val-impact">8</span>
-            </div>
-            <div class="slider-row">
-              <span id="lbl-effort" style="min-width:96px;">الجهد المطلوب</span>
-              <input type="range" id="idea-effort" min="1" max="10" value="4" oninput="updateLiveScore()" />
-              <span id="val-effort">4</span>
-            </div>
-            <div class="score-summary">
-              <span id="lbl-score">تقييم الفكرة:</span>
-              <span id="live-score-badge" class="badge b-high">76 / 100</span>
-            </div>
+          <div class="field-group">
+            <label for="ideaImpact"><span id="lblImpact">الأثر / القيمة</span><strong id="impactVal">4/5</strong></label>
+            <input type="range" id="ideaImpact" min="1" max="5" value="4" />
+          </div>
+          <div class="field-group">
+            <label for="ideaEase"><span id="lblEase">سهولة التنفيذ</span><strong id="easeVal">4/5</strong></label>
+            <input type="range" id="ideaEase" min="1" max="5" value="4" />
+          </div>
+          <div class="field-group">
+            <label for="ideaTags" id="lblTags">وسوم (مفصولة بفاصلة)</label>
+            <input type="text" id="ideaTags" placeholder="AI, PWA, ..." style="padding: 8px 10px; font-size: 0.85rem;" />
           </div>
         </div>
       </form>
     </section>
 
-    <!-- Desktop Tabs + Search/Sort -->
-    <section class="toolbar">
-      <div class="desktop-tabs" role="tablist">
-        <button type="button" class="tab-btn active" data-view="cards" onclick="setView('cards')">🗂️ <span id="tab-cards">الأفكار</span></button>
-        <button type="button" class="tab-btn" data-view="kanban" onclick="setView('kanban')">📋 <span id="tab-kanban">كانبان</span></button>
-        <button type="button" class="tab-btn" data-view="matrix" onclick="setView('matrix')">🎯 <span id="tab-matrix">المصفوفة (2×2)</span></button>
+    <!-- View Tabs & Search -->
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-view="cards" id="tabCards">البطاقات</button>
+        <button class="tab-btn" data-view="kanban" id="tabKanban">كانبان</button>
+        <button class="tab-btn" data-view="matrix" id="tabMatrix">المصفوفة</button>
       </div>
-
-      <div class="search-group">
-        <input type="text" id="search-input" class="control" style="max-width:240px;" oninput="state.search=this.value; render();" />
-        <select id="sort-select" class="control" style="width:auto;" onchange="state.sortBy=this.value; render();"></select>
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="بحث في الأفكار..." />
+        <select id="filterCat">
+          <option value="all">كل التصنيفات</option>
+          <option value="tech">تقنية / SaaS</option>
+          <option value="business">مشروع / بيزنس</option>
+          <option value="content">محتوى / إبداع</option>
+          <option value="personal">شخصي / يومي</option>
+        </select>
       </div>
-    </section>
-
-    <!-- Filters Bar (Cards View) -->
-    <section id="filters-bar" class="filters-row">
-      <div class="pills-row" id="cat-pills"></div>
-      <select id="status-filter" class="control" style="width:auto;" onchange="state.filterStatus=this.value; render();"></select>
-    </section>
-
-    <!-- Main Dynamic View -->
-    <section id="main-view" class="main-view"></section>
-  </main>
-
-  <!-- Mobile Bottom Tab Bar -->
-  <nav class="mobile-nav" aria-label="Navigation">
-    <div class="mobile-nav-inner">
-      <button type="button" class="m-tab active" data-view="cards" onclick="setView('cards')">
-        <span class="m-tab-icon">🗂️</span>
-        <span id="mtab-cards">الأفكار</span>
-      </button>
-      <button type="button" class="m-tab" data-view="kanban" onclick="setView('kanban')">
-        <span class="m-tab-icon">📋</span>
-        <span id="mtab-kanban">كانبان</span>
-      </button>
-      <button type="button" class="m-tab" data-view="matrix" onclick="setView('matrix')">
-        <span class="m-tab-icon">🎯</span>
-        <span id="mtab-matrix">المصفوفة</span>
-      </button>
     </div>
-  </nav>
 
-  <!-- Edit Idea Modal -->
-  <div id="edit-modal" class="modal-bg" onclick="if(event.target===this) closeModal('edit-modal')">
-    <div class="modal-box" id="edit-modal-body"></div>
+    <!-- Main View Container -->
+    <main id="viewContainer"></main>
+
+    <!-- Storage & Export Footer -->
+    <footer class="backup-bar">
+      <div id="storageInfo">التخزين المحلي: IndexedDB (سعة عالية جداً)</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="exportJsonBtn" type="button">⬇ JSON</button>
+        <button class="btn btn-sm" id="exportMdBtn" type="button">⬇ Markdown</button>
+        <button class="btn btn-sm" id="importJsonBtn" type="button">⬆ استيراد JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" />
+      </div>
+    </footer>
   </div>
 
-  <!-- PWA Install Guide Modal -->
-  <div id="install-modal" class="modal-bg" onclick="if(event.target===this) closeModal('install-modal')">
-    <div class="modal-box" id="install-modal-body"></div>
-  </div>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="toast"></div>
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal">
+      <h3 id="modalTitle">📲 تثبيت تطبيق ومضة</h3>
+      <div id="modalBody"></div>
+      <div style="text-align:end; margin-top:14px;">
+        <button class="btn btn-primary" id="closeModalBtn" type="button">حسناً</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    /* =========================================================================
-       1. BILINGUAL I18N DICTIONARY (ARABIC RTL & FRENCH LTR)
-       ========================================================================= */
+    // Register Service Worker for true standalone offline PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Translations (AR / FR)
     const I18N = {
       ar: {
-        brand: 'ومضة — Wamda',
-        ideasWord: 'أفكار',
-        installBtn: 'تثبيت التطبيق',
-        importLbl: 'استيراد',
+        dir: 'rtl',
+        appName: 'ومضة — Wamda',
+        appSub: 'مختبر الأفكار الذكية • أوفلاين 100%',
         online: 'متصل',
-        offline: 'وضع الطيران • أوفلاين 100%',
-        storageIdb: 'IndexedDB (سعة ضخمة)',
-        storageLs: 'localStorage محلي',
-        storageMem: 'ذاكرة مؤقتة (نزّل الملف)',
-        titlePlaceholder: 'اكتب فكرتك هنا بسرعة... (اضغط Enter للحفظ)',
+        offline: 'وضع الأوفلاين',
+        count: (n) => n === 1 ? 'فكرة واحدة' : `${n} أفكار`,
+        langToggle: 'FR',
+        install: '📲 تثبيت',
+        titlePh: 'اكتب فكرتك هنا بسرعة قبل ما تطير...',
+        descPh: 'تفاصيل إضافية، مشكلة تحلها، أو خطوة أولى (اختياري)...',
         saveBtn: 'حفظ الفكرة +',
-        errEmpty: 'اكتب عنوان الفكرة أولاً',
-        addNotes: '+ إضافة تفاصيل / ملاحظات',
-        hideNotes: '− إخفاء التفاصيل',
-        notesPlaceholder: 'شرح سريع، ملاحظة، أو خطوة أولى...',
-        catLbl: 'التصنيف',
-        impactLbl: 'الأثر / القيمة',
-        effortLbl: 'الجهد المطلوب',
-        scoreLbl: 'تقييم الفكرة:',
-        tabCards: 'الأفكار',
-        tabKanban: 'كانبان',
-        tabMatrix: 'المصفوفة (2×2)',
-        mtabMatrix: 'المصفوفة',
-        searchPh: '🔍 بحث في الأفكار...',
-        sortNewest: 'الأحدث',
-        sortScore: 'الأعلى تقييماً',
-        sortPinned: 'المثبتة أولاً',
-        allCats: 'الكل',
-        allStatuses: 'كل الحالات',
-        emptyTitle: 'لا توجد أفكار معروضة حالياً',
-        emptySub: 'اكتب فكرتك في الأعلى واضغط «حفظ الفكرة +»',
-        emptyCol: 'فارغ',
-        savedToast: 'تم حفظ الفكرة بنجاح ✓',
-        updatedToast: 'تم تحديث الفكرة ✓',
-        deletedToast: 'تم حذف الفكرة',
-        exportJsonToast: 'تم تصدير ملف JSON ✓',
-        exportMdToast: 'تم تصدير ملف Markdown ✓',
-        importOk: 'تم استيراد الأفكار بنجاح ✓',
-        importErr: 'ملف JSON غير صالح',
-        editTitle: 'تعديل الفكرة',
-        lblTitle: 'عنوان الفكرة',
-        lblNotes: 'التفاصيل',
-        lblStatus: 'الحالة',
-        cancel: 'إلغاء',
-        saveChanges: 'حفظ التعديلات',
-        matrixTitle: 'مصفوفة الأولويات (الأثر مقابل الجهد)',
-        matrixSub: 'اضغط على أي نقطة لتعديل الفكرة. أعلى اليسار = أفضل الفرص (أثر عالي + جهد منخفض).',
-        qWin: '⭐ مكاسب سريعة (ابدأ بها)',
-        qMajor: '🚀 مشاريع كبرى',
-        qFill: '🧩 مهام ثانوية',
-        qSkip: '⏸️ أجّلها / تجاهلها',
-        axisY: '⬆️ المحور العمودي: الأثر (1 ← 10)',
-        axisX: '➡️ المحور الأفقي: الجهد المطلوب (1 ← 10)',
-        installModalTitle: '📲 تثبيت تطبيق «ومضة» على هاتفك',
-        androidTitle: '🤖 على هاتف Android (Chrome)',
-        androidSteps: '1. افتح الرابط في متصفح Chrome.<br>2. اضغط على القائمة <strong>⋮</strong> في الأعلى.<br>3. اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.',
-        iosTitle: '🍎 على هاتف iPhone (Safari)',
-        iosSteps: '1. افتح الرابط في متصفح Safari.<br>2. اضغط على زر المشاركة <strong>⬆️</strong> في الأسفل.<br>3. اختر <strong>«إضافة إلى الصفحة الرئيسية» (Sur l’écran d’accueil)</strong> ثم <strong>إضافة</strong>.',
-        hostTitle: '💡 ملاحظة مهمة للتثبيت الكامل أوفلاين (PWA)',
-        hostNote: 'لتشغيل التثبيت الكامل كـ تطبيق مستقل على هاتفك مجاناً 100%، ارفع هذا الملف الوحيد (wamda-ideas.html) على <strong>GitHub Pages</strong> أو <strong>Vercel</strong> أو <strong>Netlify</strong> (بإعادة تسميته إلى index.html) وافتحه مرة واحدة بهاتفك، بعدها سيعمل حتى في وضع الطيران!',
-        close: 'إغلاق',
+        lblCat: 'التصنيف',
+        lblImpact: 'الأثر / القيمة',
+        lblEase: 'سهولة التنفيذ',
+        lblTags: 'وسوم (مفصولة بفاصلة)',
         cats: {
-          tech: 'SaaS / برمجة',
-          business: 'بيزنس / مشروع',
-          content: 'محتوى',
-          personal: 'شخصي',
-          ai: 'ذكاء اصطناعي / بيانات'
+          all: 'كل التصنيفات',
+          tech: 'تقنية / SaaS',
+          business: 'مشروع / بيزنس',
+          content: 'محتوى / إبداع',
+          personal: 'شخصي / يومي'
         },
         statuses: {
-          raw: 'جديدة',
-          exploring: 'قيد الدراسة',
-          ready: 'جاهزة',
-          launched: 'منفّذة'
-        }
+          raw: '💡 فكرة خام',
+          exploring: '🔍 قيد الدراسة',
+          action: '🚀 للتنفيذ'
+        },
+        tabs: { cards: 'البطاقات', kanban: 'كانبان', matrix: 'المصفوفة' },
+        searchPh: 'بحث في الأفكار...',
+        storage: (engine) => `التخزين المحلي: ${engine} (أوفلاين 100%)`,
+        importBtn: '⬆ استيراد JSON',
+        empty: 'ما كاينة حتى فكرة دابا — اكتب أول ومضة الفوق واضغط حفظ!',
+        savedToast: 'تم حفظ الفكرة بنجاح ✓',
+        deletedToast: 'تم حذف الفكرة',
+        importedToast: 'تم استيراد الأفكار بنجاح ✓',
+        pin: 'تثبيت',
+        unpin: 'إلغاء التثبيت',
+        delete: 'حذف',
+        nextStage: 'المرحلة التالية ←',
+        matrix: {
+          gold: '🏆 فرص ذهبية (أثر عالي + سهل)',
+          big: '🎯 مشاريع كبرى (أثر عالي + صعب)',
+          quick: '⚡ مكاسب سريعة (أثر متوسط + سهل)',
+          later: '📦 لاحقاً (أولوية منخفضة)'
+        },
+        modalTitle: '📲 تثبيت ومضة كتطبيق مستقل',
+        modalHtml: `
+          <p style="font-size:0.86rem;color:#cbd5e1;margin-top:0;">لتثبيت التطبيق بدون رمز المتصفح ويعمل في وضع الطيران:</p>
+          <ol>
+            <li><strong>Android (Chrome):</strong> اضغط على القائمة (⋮) بالأعلى ثم اختر <strong>تثبيت التطبيق (Install app)</strong>.</li>
+            <li><strong>iPhone (Safari):</strong> اضغط على زر المشاركة (⬆️) بالأسفل ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
+          </ol>
+        `,
+        ok: 'حسناً'
       },
       fr: {
-        brand: 'Wamda — ومضة',
-        ideasWord: 'idées',
-        installBtn: 'Installer',
-        importLbl: 'Importer',
+        dir: 'ltr',
+        appName: 'Wamda — ومضة',
+        appSub: 'Labo d’idées intelligent • 100% Hors-ligne',
         online: 'En ligne',
-        offline: 'Mode Avion • 100% Hors-ligne',
-        storageIdb: 'IndexedDB (Illimité)',
-        storageLs: 'localStorage local',
-        storageMem: 'Mémoire temp. (Téléchargez)',
-        titlePlaceholder: 'Capturez votre idée ici... (Entrée pour enregistrer)',
+        offline: 'Hors-ligne',
+        count: (n) => n <= 1 ? `${n} idée` : `${n} idées`,
+        langToggle: 'عربي',
+        install: '📲 Installer',
+        titlePh: 'Capturez votre idée avant qu’elle ne s’envole...',
+        descPh: 'Détails, problème résolu ou première action (optionnel)...',
         saveBtn: 'Enregistrer +',
-        errEmpty: 'Veuillez saisir un titre pour votre idée',
-        addNotes: '+ Ajouter des notes / détails',
-        hideNotes: '− Masquer les détails',
-        notesPlaceholder: 'Description rapide, contexte ou première étape...',
-        catLbl: 'Catégorie',
-        impactLbl: 'Impact / Valeur',
-        effortLbl: 'Effort requis',
-        scoreLbl: 'Score de l’idée :',
-        tabCards: 'Idées',
-        tabKanban: 'Kanban',
-        tabMatrix: 'Matrice (2×2)',
-        mtabMatrix: 'Matrice',
-        searchPh: '🔍 Rechercher une idée...',
-        sortNewest: 'Plus récentes',
-        sortScore: 'Meilleur score',
-        sortPinned: 'Épinglées d’abord',
-        allCats: 'Toutes',
-        allStatuses: 'Tous les statuts',
-        emptyTitle: 'Aucune idée affichée',
-        emptySub: 'Saisissez votre idée ci-dessus et cliquez sur « Enregistrer + »',
-        emptyCol: 'Vide',
-        savedToast: 'Idée enregistrée avec succès ✓',
-        updatedToast: 'Idée mise à jour ✓',
-        deletedToast: 'Idée supprimée',
-        exportJsonToast: 'Sauvegarde JSON exportée ✓',
-        exportMdToast: 'Fichier Markdown exporté ✓',
-        importOk: 'Idées importées avec succès ✓',
-        importErr: 'Fichier JSON invalide',
-        editTitle: 'Modifier l’idée',
-        lblTitle: 'Titre de l’idée',
-        lblNotes: 'Détails / Notes',
-        lblStatus: 'Statut',
-        cancel: 'Annuler',
-        saveChanges: 'Enregistrer',
-        matrixTitle: 'Matrice de Priorités (Impact vs Effort)',
-        matrixSub: 'Cliquez sur un point pour éditer. Haut-gauche = meilleures opportunités (Fort Impact + Faible Effort).',
-        qWin: '⭐ Quick Wins (Priorité)',
-        qMajor: '🚀 Projets Majeurs',
-        qFill: '🧩 Tâches Secondaires',
-        qSkip: '⏸️ À reporter / Ignorer',
-        axisY: '⬆️ Axe vertical : Impact (1 → 10)',
-        axisX: '➡️ Axe horizontal : Effort requis (1 → 10)',
-        installModalTitle: '📲 Installer Wamda sur votre téléphone',
-        androidTitle: '🤖 Sur Android (Chrome)',
-        androidSteps: '1. Ouvrez l’application dans Chrome.<br>2. Touchez le menu <strong>⋮</strong> en haut à droite.<br>3. Choisissez <strong>« Ajouter à l’écran d’accueil »</strong> ou <strong>« Installer l’application »</strong>.',
-        iosTitle: '🍎 Sur iPhone (Safari)',
-        iosSteps: '1. Ouvrez l’application dans Safari.<br>2. Touchez le bouton Partager <strong>⬆️</strong> en bas.<br>3. Sélectionnez <strong>« Sur l’écran d’accueil »</strong> puis <strong>Ajouter</strong>.',
-        hostTitle: '💡 Astuce pour une installation PWA 100% gratuite',
-        hostNote: 'Pour l’installer comme une vraie app autonome sur votre téléphone, hébergez gratuitement ce fichier unique (renommé en index.html) sur <strong>GitHub Pages</strong>, <strong>Vercel</strong> ou <strong>Netlify</strong>. Ouvrez-le une fois, et il fonctionnera même en Mode Avion !',
-        close: 'Fermer',
+        lblCat: 'Catégorie',
+        lblImpact: 'Impact / Valeur',
+        lblEase: 'Facilité',
+        lblTags: 'Tags (séparés par virgule)',
         cats: {
-          tech: 'SaaS / Tech',
-          business: 'Business',
-          content: 'Contenu',
-          personal: 'Personnel',
-          ai: 'IA / Données'
+          all: 'Toutes catégories',
+          tech: 'Tech / SaaS',
+          business: 'Business / Projet',
+          content: 'Contenu / Création',
+          personal: 'Personnel / Quotidien'
         },
         statuses: {
-          raw: 'Nouvelle',
-          exploring: 'En étude',
-          ready: 'Prête',
-          launched: 'Lancée'
-        }
+          raw: '💡 Idée brute',
+          exploring: '🔍 En réflexion',
+          action: '🚀 À lancer'
+        },
+        tabs: { cards: 'Cartes', kanban: 'Kanban', matrix: 'Matrice 2×2' },
+        searchPh: 'Rechercher une idée...',
+        storage: (engine) => `Stockage local : ${engine} (100% Hors-ligne)`,
+        importBtn: '⬆ Importer JSON',
+        empty: 'Aucune idée enregistrée — saisissez votre première idée ci-dessus !',
+        savedToast: 'Idée enregistrée avec succès ✓',
+        deletedToast: 'Idée supprimée',
+        importedToast: 'Importation réussie ✓',
+        pin: 'Épingler',
+        unpin: 'Détacher',
+        delete: 'Supprimer',
+        nextStage: 'Étape suivante →',
+        matrix: {
+          gold: '🏆 Opportunités d’or (Fort impact + Facile)',
+          big: '🎯 Grands paris (Fort impact + Complexe)',
+          quick: '⚡ Gains rapides (Impact moyen + Facile)',
+          later: '📦 Plus tard (Priorité basse)'
+        },
+        modalTitle: '📲 Installer Wamda comme application',
+        modalHtml: `
+          <p style="font-size:0.86rem;color:#cbd5e1;margin-top:0;">Pour installer l’app en mode autonome (sans barre navigateur) et hors-ligne :</p>
+          <ol>
+            <li><strong>Android (Chrome) :</strong> Ouvrez le menu (⋮) en haut puis sélectionnez <strong>Installer l’application</strong>.</li>
+            <li><strong>iPhone (Safari) :</strong> Appuyez sur Partager (⬆️) en bas puis <strong>Sur l’écran d’accueil</strong>.</li>
+          </ol>
+        `,
+        ok: 'Compris'
       }
     };
 
-    const CAT_KEYS = ['tech', 'business', 'content', 'personal', 'ai'];
-    const STATUS_KEYS = ['raw', 'exploring', 'ready', 'launched'];
-
-    /* =========================================================================
-       2. BULLETPROOF STORAGE ENGINE (IndexedDB -> localStorage -> Memory)
-       ========================================================================= */
-    const StorageEngine = (() => {
-      const DB_NAME = 'WamdaPWA_DB';
-      const STORE = 'ideas';
-      const LS_KEY = 'wamda_pwa_ideas_v3';
-      const PREF_KEY = 'wamda_pwa_prefs_v3';
-      let mode = 'memory'; // 'idb' | 'ls' | 'memory'
-      let db = null;
-      let memIdeas = [];
-      let memPrefs = { lang: 'ar', theme: 'dark', seeded: false };
-
-      function readPrefs() {
-        try {
-          const raw = window.localStorage.getItem(PREF_KEY);
-          if (raw) memPrefs = { ...memPrefs, ...JSON.parse(raw) };
-        } catch (e) {}
-        return memPrefs;
-      }
-
-      function savePrefs(patch) {
-        memPrefs = { ...memPrefs, ...patch };
-        try {
-          window.localStorage.setItem(PREF_KEY, JSON.stringify(memPrefs));
-        } catch (e) {}
-      }
-
-      function initIDB() {
-        return new Promise(resolve => {
-          try {
-            if (!window.indexedDB) return resolve(false);
-            const req = window.indexedDB.open(DB_NAME, 1);
-            req.onupgradeneeded = e => {
-              const d = e.target.result;
-              if (!d.objectStoreNames.contains(STORE)) {
-                d.createObjectStore(STORE, { keyPath: 'id' });
-              }
-            };
-            req.onsuccess = e => {
-              db = e.target.result;
-              mode = 'idb';
-              resolve(true);
-            };
-            req.onerror = () => resolve(false);
-          } catch (e) {
-            resolve(false);
-          }
-        });
-      }
-
-      async function init() {
-        readPrefs();
-        const ok = await initIDB();
-        if (!ok) {
-          try {
-            window.localStorage.setItem('__w_test__', '1');
-            window.localStorage.removeItem('__w_test__');
-            mode = 'ls';
-          } catch (e) {
-            mode = 'memory';
-          }
-        }
-        return mode;
-      }
-
-      function getAll() {
-        return new Promise(resolve => {
-          if (mode === 'idb' && db) {
-            try {
-              const tx = db.transaction(STORE, 'readonly');
-              const req = tx.objectStore(STORE).getAll();
-              req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
-              req.onerror = () => resolve([...memIdeas]);
-              return;
-            } catch (e) {}
-          }
-          if (mode === 'ls') {
-            try {
-              const raw = window.localStorage.getItem(LS_KEY);
-              if (raw) {
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed)) return resolve(parsed);
-              }
-            } catch (e) {}
-          }
-          resolve([...memIdeas]);
-        });
-      }
-
-      function saveAll(list) {
-        memIdeas = JSON.parse(JSON.stringify(list));
-        return new Promise(resolve => {
-          if (mode === 'idb' && db) {
-            try {
-              const tx = db.transaction(STORE, 'readwrite');
-              const store = tx.objectStore(STORE);
-              store.clear();
-              list.forEach(item => store.put(item));
-              tx.oncomplete = () => resolve(true);
-              tx.onerror = () => resolve(false);
-              return;
-            } catch (e) {}
-          }
-          if (mode === 'ls') {
-            try {
-              window.localStorage.setItem(LS_KEY, JSON.stringify(list));
-              return resolve(true);
-            } catch (e) {}
-          }
-          resolve(true);
-        });
-      }
-
-      return { init, getAll, saveAll, readPrefs, savePrefs, getMode: () => mode };
-    })();
-
-    /* =========================================================================
-       3. APP STATE & SEED DATA
-       ========================================================================= */
-    const state = {
-      lang: 'ar',
-      theme: 'dark',
-      ideas: [],
-      view: 'cards',
-      filterCat: 'all',
-      filterStatus: 'all',
-      search: '',
-      sortBy: 'newest',
-      notesOpen: false,
-      highlightId: null,
-      draggedId: null
-    };
-
-    const SEED_IDEAS = [
-      {
-        id: 'seed_1',
-        title: 'API تحويل جداول PDF المعقدة إلى JSON/Excel — PDF-to-JSON API',
-        notes: 'Micro-SaaS عالمي للمطورين ومحللي البيانات عبر RapidAPI / Lemon Squeezy.',
-        category: 'ai',
-        status: 'exploring',
-        impact: 9,
-        effort: 4,
-        pinned: true,
-        createdAt: Date.now() - 7200000
-      },
-      {
-        id: 'seed_2',
-        title: 'إضافة Chrome لاستخراج نقاط الألم من تعليقات YouTube وReddit',
-        notes: 'Extension Chrome pour analyser les commentaires et trouver des idées de SaaS rentables.',
-        category: 'tech',
-        status: 'raw',
-        impact: 8,
-        effort: 3,
-        pinned: false,
-        createdAt: Date.now() - 3600000
-      }
-    ];
-
-    /* =========================================================================
-       4. HELPERS & SCORING (HIGH IMPACT + LOW EFFORT = HIGHEST SCORE 0-100)
-       ========================================================================= */
-    function t(key) {
-      return I18N[state.lang][key];
-    }
-
-    function calcScore(impact, effort) {
-      const imp = Number(impact) || 5;
-      const eff = Number(effort) || 5;
-      return Math.round((imp * 6) + ((11 - eff) * 4));
-    }
-
-    function scoreMeta(score) {
-      if (score >= 78) return { cls: 'b-high', color: '#10b981' };
-      if (score >= 58) return { cls: 'b-mid', color: '#6366f1' };
-      return { cls: 'b-low', color: '#64748b' };
-    }
-
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function fmtDate(ts) {
-      try {
-        return new Date(ts).toLocaleString(state.lang === 'ar' ? 'ar-MA' : 'fr-FR', {
-          month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-      } catch (e) { return ''; }
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
-    }
-
-    /* =========================================================================
-       5. PWA MANIFEST, SERVICE WORKER & INSTALL PROMPT
-       ========================================================================= */
+    // State
+    let lang = 'ar';
+    try { lang = localStorage.getItem('wamda_lang') || 'ar'; } catch {}
+    let currentView = 'cards';
+    let ideas = [];
+    let storageEngine = 'IndexedDB';
     let deferredPrompt = null;
 
-    function setupPWA() {
-      try {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M288 88L144 288h104l-24 136 144-200H264l24-136z' fill='%23ffffff'/%3E%3C/svg%3E";
-        const manifest = {
-          name: 'Wamda — ومضة',
-          short_name: 'Wamda',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#070c18',
-          theme_color: '#0b1120',
-          icons: [{ src: iconSvg, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+    // IndexedDB Wrapper with safe fallback
+    const DB_NAME = 'WamdaIdeasDB';
+    const STORE_NAME = 'ideas';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
         };
-        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
-      } catch (e) {}
-
-      window.addEventListener('beforeinstallprompt', e => {
-        e.preventDefault();
-        deferredPrompt = e;
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
+    }
 
-      // Safe Service Worker registration (ignored silently in file:// or sandboxed previews)
+    async function loadIdeas() {
       try {
-        if ('serviceWorker' in navigator && location.protocol === 'https:') {
-          const swCode = `
-            self.addEventListener('install', e => self.skipWaiting());
-            self.addEventListener('activate', e => self.clients.claim());
-            self.addEventListener('fetch', e => {
-              e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-            });
-          `;
-          const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        }
-      } catch (e) {}
-    }
-
-    async function handleInstallClick() {
-      if (deferredPrompt) {
+        const db = await openDB();
+        ideas = await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        storageEngine = 'IndexedDB';
+      } catch {
+        storageEngine = 'LocalStorage';
         try {
-          deferredPrompt.prompt();
-          await deferredPrompt.userChoice;
-          deferredPrompt = null;
-          return;
-        } catch (e) {}
+          ideas = JSON.parse(localStorage.getItem('wamda_ideas_fallback') || '[]');
+        } catch {
+          ideas = [];
+        }
       }
-      openInstallModal();
-    }
-
-    function openInstallModal() {
-      const box = document.getElementById('install-modal-body');
-      box.innerHTML = `
-        <div class="modal-head">
-          <h3 style="font-size:1rem;font-weight:800;">${t('installModalTitle')}</h3>
-          <button type="button" class="btn-ghost" onclick="closeModal('install-modal')">✕</button>
-        </div>
-        <div class="install-step">
-          <h4>${t('androidTitle')}</h4>
-          <p>${t('androidSteps')}</p>
-        </div>
-        <div class="install-step">
-          <h4>${t('iosTitle')}</h4>
-          <p>${t('iosSteps')}</p>
-        </div>
-        <div class="install-step" style="border-color:rgba(99,102,241,0.45);">
-          <h4>${t('hostTitle')}</h4>
-          <p style="color:var(--text-muted);">${t('hostNote')}</p>
-        </div>
-        <div style="display:flex;justify-content:flex-end;">
-          <button type="button" class="btn-save" style="min-height:40px;" onclick="closeModal('install-modal')">${t('close')}</button>
-        </div>
-      `;
-      document.getElementById('install-modal').classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    /* =========================================================================
-       6. LANGUAGE & THEME APPLICATION
-       ========================================================================= */
-    function applyLanguage() {
-      const isAr = state.lang === 'ar';
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-
-      document.getElementById('txt-brand').textContent = t('brand');
-      document.getElementById('txt-install').textContent = t('installBtn');
-      document.getElementById('txt-import').textContent = t('importLbl');
-      document.getElementById('lang-btn').textContent = isAr ? 'FR' : 'عربي';
-
-      document.getElementById('idea-title').placeholder = t('titlePlaceholder');
-      document.getElementById('save-btn').textContent = t('saveBtn');
-      document.getElementById('capture-err').textContent = t('errEmpty');
-      document.getElementById('toggle-notes-btn').textContent = state.notesOpen ? t('hideNotes') : t('addNotes');
-      document.getElementById('idea-notes').placeholder = t('notesPlaceholder');
-      document.getElementById('lbl-cat').textContent = t('catLbl');
-      document.getElementById('lbl-impact').textContent = t('impactLbl');
-      document.getElementById('lbl-effort').textContent = t('effortLbl');
-      document.getElementById('lbl-score').textContent = t('scoreLbl');
-
-      document.getElementById('tab-cards').textContent = t('tabCards');
-      document.getElementById('tab-kanban').textContent = t('tabKanban');
-      document.getElementById('tab-matrix').textContent = t('tabMatrix');
-      document.getElementById('mtab-cards').textContent = t('tabCards');
-      document.getElementById('mtab-kanban').textContent = t('tabKanban');
-      document.getElementById('mtab-matrix').textContent = t('mtabMatrix');
-
-      document.getElementById('search-input').placeholder = t('searchPh');
-
-      // Populate category select
-      const catSel = document.getElementById('idea-cat');
-      const prevCat = catSel.value || 'tech';
-      catSel.innerHTML = CAT_KEYS.map(k => `<option value="${k}">${t('cats')[k]}</option>`).join('');
-      catSel.value = CAT_KEYS.includes(prevCat) ? prevCat : 'tech';
-
-      // Populate sort select
-      const sortSel = document.getElementById('sort-select');
-      sortSel.innerHTML = `
-        <option value="newest">${t('sortNewest')}</option>
-        <option value="score">${t('sortScore')}</option>
-        <option value="pinned">${t('sortPinned')}</option>
-      `;
-      sortSel.value = state.sortBy;
-
-      // Populate status filter
-      const stSel = document.getElementById('status-filter');
-      stSel.innerHTML = `<option value="all">${t('allStatuses')}</option>` +
-        STATUS_KEYS.map(k => `<option value="${k}">${t('statuses')[k]}</option>`).join('');
-      stSel.value = state.filterStatus;
-
-      updateStatusBadges();
+      ideas.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
       render();
     }
 
-    function toggleLang() {
-      state.lang = state.lang === 'ar' ? 'fr' : 'ar';
-      StorageEngine.savePrefs({ lang: state.lang });
-      applyLanguage();
+    async function persistIdea(idea) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(idea);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        try { localStorage.setItem('wamda_ideas_fallback', JSON.stringify(ideas)); } catch {}
+      }
     }
 
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    async function removeIdeaFromDB(id) {
+      try {
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {
+        try { localStorage.setItem('wamda_ideas_fallback', JSON.stringify(ideas)); } catch {}
+      }
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      StorageEngine.savePrefs({ theme: state.theme });
-      applyTheme();
+    // Helpers
+    const $ = (id) => document.getElementById(id);
+    function calcScore(impact, ease) {
+      return Math.round(((impact * 0.6 + ease * 0.4) / 5) * 100);
     }
 
-    function updateStatusBadges() {
-      const sb = document.getElementById('storage-badge');
-      const m = StorageEngine.getMode();
-      if (m === 'idb') { sb.className = 'chip info'; sb.textContent = t('storageIdb'); }
-      else if (m === 'ls') { sb.className = 'chip ok'; sb.textContent = t('storageLs'); }
-      else { sb.className = 'chip warn'; sb.textContent = t('storageMem'); }
-
-      const nb = document.getElementById('net-badge');
-      if (navigator.onLine) { nb.className = 'chip ok'; nb.textContent = t('online'); }
-      else { nb.className = 'chip warn'; nb.textContent = t('offline'); }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    /* =========================================================================
-       7. CAPTURE & CRUD ACTIONS
-       ========================================================================= */
-    function toggleNotesInput() {
-      state.notesOpen = !state.notesOpen;
-      document.getElementById('notes-wrap').classList.toggle('open', state.notesOpen);
-      document.getElementById('toggle-notes-btn').textContent = state.notesOpen ? t('hideNotes') : t('addNotes');
-      if (state.notesOpen) document.getElementById('idea-notes').focus();
+    let toastTimer;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function updateLiveScore() {
-      const imp = document.getElementById('idea-impact').value;
-      const eff = document.getElementById('idea-effort').value;
-      document.getElementById('val-impact').textContent = imp;
-      document.getElementById('val-effort').textContent = eff;
-      const sc = calcScore(imp, eff);
-      const sm = scoreMeta(sc);
-      const txt = sc + ' / 100';
-      const b1 = document.getElementById('live-score-badge');
-      const b2 = document.getElementById('live-score-inline');
-      b1.className = 'badge ' + sm.cls; b1.textContent = txt;
-      b2.className = 'badge ' + sm.cls; b2.textContent = txt;
+    function updateNetworkUI() {
+      const t = I18N[lang];
+      const online = navigator.onLine;
+      $('netDot').classList.toggle('offline', !online);
+      $('netText').textContent = online ? t.online : t.offline;
     }
 
-    function handleCaptureSubmit(e) {
-      if (e && e.preventDefault) e.preventDefault();
-      saveNewIdea();
+    function applyLanguage() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      $('appName').textContent = t.appName;
+      $('appSub').textContent = t.appSub;
+      $('langBtn').textContent = t.langToggle;
+      $('installBtn').textContent = t.install;
+      $('ideaTitle').placeholder = t.titlePh;
+      $('ideaDesc').placeholder = t.descPh;
+      $('saveBtn').textContent = t.saveBtn;
+      $('lblCat').textContent = t.lblCat;
+      $('lblImpact').textContent = t.lblImpact;
+      $('lblEase').textContent = t.lblEase;
+      $('lblTags').textContent = t.lblTags;
+      $('tabCards').textContent = t.tabs.cards;
+      $('tabKanban').textContent = t.tabs.kanban;
+      $('tabMatrix').textContent = t.tabs.matrix;
+      $('searchInput').placeholder = t.searchPh;
+      $('importJsonBtn').textContent = t.importBtn;
+      $('modalTitle').textContent = t.modalTitle;
+      $('modalBody').innerHTML = t.modalHtml;
+      $('closeModalBtn').textContent = t.ok;
+
+      // Update selects
+      const catSel = $('ideaCat');
+      Array.from(catSel.options).forEach(opt => opt.textContent = t.cats[opt.value]);
+      const fCat = $('filterCat');
+      Array.from(fCat.options).forEach(opt => opt.textContent = t.cats[opt.value]);
+
+      updateNetworkUI();
+      render();
     }
 
-    async function saveNewIdea() {
-      const titleEl = document.getElementById('idea-title');
-      const notesEl = document.getElementById('idea-notes');
-      const catEl = document.getElementById('idea-cat');
-      const impEl = document.getElementById('idea-impact');
-      const effEl = document.getElementById('idea-effort');
-      const errEl = document.getElementById('capture-err');
+    function getFilteredIdeas() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const cat = $('filterCat').value;
+      return ideas.filter(item => {
+        if (cat !== 'all' && item.category !== cat) return false;
+        if (!q) return true;
+        const hay = `${item.title} ${item.desc} ${(item.tags || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+    }
 
-      const title = titleEl.value.trim();
-      if (!title) {
-        errEl.classList.add('show');
-        titleEl.classList.remove('err');
-        void titleEl.offsetWidth;
-        titleEl.classList.add('err');
-        titleEl.focus();
+    function render() {
+      const t = I18N[lang];
+      $('countPill').textContent = t.count(ideas.length);
+      $('storageInfo').textContent = t.storage(storageEngine);
+
+      const list = getFilteredIdeas();
+      const container = $('viewContainer');
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">${t.empty}</div>`;
         return;
       }
 
-      errEl.classList.remove('show');
-      titleEl.classList.remove('err');
+      if (currentView === 'cards') {
+        container.innerHTML = `<div class="cards-grid">${list.map(renderCard).join('')}</div>`;
+      } else if (currentView === 'kanban') {
+        const cols = ['raw', 'exploring', 'action'];
+        container.innerHTML = `<div class="kanban-grid">${cols.map(st => {
+          const items = list.filter(i => (i.status || 'raw') === st);
+          return `
+            <div class="kanban-col">
+              <h3><span>${t.statuses[st]}</span><span class="tag">${items.length}</span></h3>
+              <div class="kanban-list">${items.map(renderCard).join('')}</div>
+            </div>
+          `;
+        }).join('')}</div>`;
+      } else {
+        const gold = list.filter(i => i.impact >= 4 && i.ease >= 4);
+        const big = list.filter(i => i.impact >= 4 && i.ease < 4);
+        const quick = list.filter(i => i.impact < 4 && i.ease >= 4);
+        const later = list.filter(i => i.impact < 4 && i.ease < 4);
+        const renderBox = (title, cls, arr) => `
+          <div class="matrix-box ${cls}">
+            <h3>${title} (${arr.length})</h3>
+            ${arr.map(i => `
+              <div class="matrix-item">
+                <span>${escapeHtml(i.title)}</span>
+                <span class="score-badge ${i.score >= 80 ? 'high' : ''}">${i.score}/100</span>
+              </div>
+            `).join('') || `<span class="date-text">—</span>`}
+          </div>
+        `;
+        container.innerHTML = `
+          <div class="matrix-grid">
+            ${renderBox(t.matrix.gold, 'gold', gold)}
+            ${renderBox(t.matrix.big, 'big', big)}
+            ${renderBox(t.matrix.quick, 'quick', quick)}
+            ${renderBox(t.matrix.later, '', later)}
+          </div>
+        `;
+      }
+    }
 
-      const idea = {
-        id: 'id_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    function renderCard(item) {
+      const t = I18N[lang];
+      const dateStr = new Date(item.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-MA' : 'fr-FR', {
+        day: 'numeric', month: 'short'
+      });
+      const tagsHtml = (item.tags || []).map(tg => `<span class="tag">#${escapeHtml(tg)}</span>`).join('');
+      return `
+        <article class="idea-card ${item.pinned ? 'pinned' : ''}">
+          <div class="card-top">
+            <h3 class="card-title">${item.pinned ? '📌 ' : ''}${escapeHtml(item.title)}</h3>
+            <span class="score-badge ${item.score >= 80 ? 'high' : ''}">${item.score}/100</span>
+          </div>
+          ${item.desc ? `<p class="card-desc">${escapeHtml(item.desc)}</p>` : ''}
+          <div class="tags-row">
+            <span class="tag">${t.cats[item.category] || item.category}</span>
+            <span class="tag">${t.statuses[item.status || 'raw']}</span>
+            ${tagsHtml}
+          </div>
+          <div class="card-footer">
+            <span class="date-text">${dateStr}</span>
+            <div class="card-actions">
+              <button class="btn btn-sm" onclick="cycleStatus('${item.id}')">${t.nextStage}</button>
+              <button class="btn btn-sm" onclick="togglePin('${item.id}')">${item.pinned ? '★' : '☆'}</button>
+              <button class="btn btn-sm" style="color:#fca5a5;" onclick="deleteIdea('${item.id}')">✕</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Actions
+    $('ideaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = $('ideaTitle').value.trim();
+      if (!title) return;
+      const desc = $('ideaDesc').value.trim();
+      const category = $('ideaCat').value;
+      const impact = Number($('ideaImpact').value);
+      const ease = Number($('ideaEase').value);
+      const tags = $('ideaTags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      const newIdea = {
+        id: 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         title,
-        notes: notesEl.value.trim(),
-        category: catEl.value || 'tech',
+        desc,
+        category,
+        impact,
+        ease,
+        score: calcScore(impact, ease),
+        tags,
         status: 'raw',
-        impact: Number(impEl.value),
-        effort: Number(effEl.value),
         pinned: false,
         createdAt: Date.now()
       };
 
-      state.ideas.unshift(idea);
-      state.highlightId = idea.id;
-      await StorageEngine.saveAll(state.ideas);
+      ideas.unshift(newIdea);
+      ideas.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+      await persistIdea(newIdea);
 
-      // Reset filters & switch to Cards so user sees saved idea immediately
-      state.filterCat = 'all';
-      state.filterStatus = 'all';
-      state.search = '';
-      document.getElementById('search-input').value = '';
-      document.getElementById('status-filter').value = 'all';
-      setView('cards');
-
-      titleEl.value = '';
-      notesEl.value = '';
-      impEl.value = '8';
-      effEl.value = '4';
-      updateLiveScore();
-      showToast(t('savedToast'));
-
-      setTimeout(() => { state.highlightId = null; }, 1400);
-    }
-
-    async function togglePin(id) {
-      const it = state.ideas.find(i => i.id === id);
-      if (!it) return;
-      it.pinned = !it.pinned;
-      await StorageEngine.saveAll(state.ideas);
+      $('ideaTitle').value = '';
+      $('ideaDesc').value = '';
+      $('ideaTags').value = '';
       render();
-    }
+      showToast(I18N[lang].savedToast);
+    });
 
-    async function changeStatus(id, st) {
-      const it = state.ideas.find(i => i.id === id);
-      if (!it) return;
-      it.status = st;
-      await StorageEngine.saveAll(state.ideas);
+    window.togglePin = async (id) => {
+      const item = ideas.find(i => i.id === id);
+      if (!item) return;
+      item.pinned = !item.pinned;
+      ideas.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
+      await persistIdea(item);
       render();
-    }
+    };
 
-    async function deleteIdea(id) {
-      state.ideas = state.ideas.filter(i => i.id !== id);
-      await StorageEngine.saveAll(state.ideas);
+    window.cycleStatus = async (id) => {
+      const item = ideas.find(i => i.id === id);
+      if (!item) return;
+      const order = ['raw', 'exploring', 'action'];
+      const idx = order.indexOf(item.status || 'raw');
+      item.status = order[(idx + 1) % order.length];
+      await persistIdea(item);
       render();
-      showToast(t('deletedToast'));
-    }
+    };
 
-    function openEditModal(id) {
-      const it = state.ideas.find(i => i.id === id);
-      if (!it) return;
-      document.getElementById('edit-modal-body').innerHTML = `
-        <div class="modal-head">
-          <h3 style="font-size:1rem;font-weight:800;">${t('editTitle')}</h3>
-          <button type="button" class="btn-ghost" onclick="closeModal('edit-modal')">✕</button>
-        </div>
-        <div class="field-group">
-          <label>${t('lblTitle')}</label>
-          <input type="text" id="ed-title" class="control" value="${esc(it.title)}" />
-        </div>
-        <div class="field-group">
-          <label>${t('lblNotes')}</label>
-          <textarea id="ed-notes" class="control" rows="3">${esc(it.notes)}</textarea>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div class="field-group">
-            <label>${t('catLbl')}</label>
-            <select id="ed-cat" class="control">
-              ${CAT_KEYS.map(k => `<option value="${k}" ${it.category === k ? 'selected' : ''}>${t('cats')[k]}</option>`).join('')}
-            </select>
-          </div>
-          <div class="field-group">
-            <label>${t('lblStatus')}</label>
-            <select id="ed-status" class="control">
-              ${STATUS_KEYS.map(k => `<option value="${k}" ${it.status === k ? 'selected' : ''}>${t('statuses')[k]}</option>`).join('')}
-            </select>
-          </div>
-        </div>
-        <div class="score-box">
-          <div class="slider-row">
-            <span style="min-width:96px;">${t('impactLbl')}</span>
-            <input type="range" id="ed-imp" min="1" max="10" value="${it.impact}" oninput="document.getElementById('ed-imp-v').textContent=this.value" />
-            <span id="ed-imp-v">${it.impact}</span>
-          </div>
-          <div class="slider-row">
-            <span style="min-width:96px;">${t('effortLbl')}</span>
-            <input type="range" id="ed-eff" min="1" max="10" value="${it.effort}" oninput="document.getElementById('ed-eff-v').textContent=this.value" />
-            <span id="ed-eff-v">${it.effort}</span>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" class="btn-ghost" onclick="closeModal('edit-modal')">${t('cancel')}</button>
-          <button type="button" class="btn-save" style="min-height:40px;" onclick="saveEdit('${it.id}')">${t('saveChanges')}</button>
-        </div>
-      `;
-      document.getElementById('edit-modal').classList.add('open');
-    }
-
-    async function saveEdit(id) {
-      const it = state.ideas.find(i => i.id === id);
-      if (!it) return;
-      const nt = document.getElementById('ed-title').value.trim();
-      if (!nt) return;
-      it.title = nt;
-      it.notes = document.getElementById('ed-notes').value.trim();
-      it.category = document.getElementById('ed-cat').value;
-      it.status = document.getElementById('ed-status').value;
-      it.impact = Number(document.getElementById('ed-imp').value);
-      it.effort = Number(document.getElementById('ed-eff').value);
-      await StorageEngine.saveAll(state.ideas);
-      closeModal('edit-modal');
+    window.deleteIdea = async (id) => {
+      ideas = ideas.filter(i => i.id !== id);
+      await removeIdeaFromDB(id);
       render();
-      showToast(t('updatedToast'));
-    }
+      showToast(I18N[lang].deletedToast);
+    };
 
-    /* =========================================================================
-       8. VIEW SWITCHING & RENDERERS
-       ========================================================================= */
-    function setView(v) {
-      state.view = v;
-      document.querySelectorAll('[data-view]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === v);
+    // Sliders & Filters
+    $('ideaImpact').addEventListener('input', (e) => $('impactVal').textContent = `${e.target.value}/5`);
+    $('ideaEase').addEventListener('input', (e) => $('easeVal').textContent = `${e.target.value}/5`);
+    $('searchInput').addEventListener('input', render);
+    $('filterCat').addEventListener('change', render);
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        render();
       });
-      render();
-    }
+    });
 
-    function getFiltered() {
-      const q = state.search.trim().toLowerCase();
-      let list = state.ideas.filter(i => {
-        if (state.filterCat !== 'all' && i.category !== state.filterCat) return false;
-        if (state.filterStatus !== 'all' && i.status !== state.filterStatus) return false;
-        if (q) {
-          const hay = (i.title + ' ' + i.notes + ' ' + (t('cats')[i.category] || '')).toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
+    // Language toggle
+    $('langBtn').addEventListener('click', () => {
+      lang = lang === 'ar' ? 'fr' : 'ar';
+      try { localStorage.setItem('wamda_lang', lang); } catch {}
+      applyLanguage();
+    });
 
-      if (state.sortBy === 'score') {
-        list.sort((a, b) => calcScore(b.impact, b.effort) - calcScore(a.impact, a.effort));
-      } else if (state.sortBy === 'pinned') {
-        list.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.createdAt - a.createdAt);
-      } else {
-        list.sort((a, b) => b.createdAt - a.createdAt);
-      }
-      return list;
-    }
-
-    function render() {
-      document.getElementById('ideas-count').textContent = state.ideas.length + ' ' + t('ideasWord');
-
-      const fBar = document.getElementById('filters-bar');
-      fBar.style.display = state.view === 'cards' ? 'flex' : 'none';
-      if (state.view === 'cards') {
-        const pills = [{ k: 'all', lbl: t('allCats') }, ...CAT_KEYS.map(k => ({ k, lbl: t('cats')[k] }))];
-        document.getElementById('cat-pills').innerHTML = pills.map(p =>
-          `<button type="button" class="filter-pill ${state.filterCat === p.k ? 'active' : ''}" onclick="state.filterCat='${p.k}'; render();">${p.lbl}</button>`
-        ).join('');
-      }
-
-      const container = document.getElementById('main-view');
-      const list = getFiltered();
-
-      if (state.view === 'cards') renderCards(container, list);
-      else if (state.view === 'kanban') renderKanban(container, list);
-      else renderMatrix(container, list);
-    }
-
-    function renderCards(container, list) {
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="empty">
-            <div style="font-size:2rem;margin-bottom:6px;">💡</div>
-            <div style="font-weight:800;color:var(--text);">${t('emptyTitle')}</div>
-            <div style="font-size:0.82rem;margin-top:4px;">${t('emptySub')}</div>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = `<div class="cards-grid">${list.map(it => {
-        const sc = calcScore(it.impact, it.effort);
-        const sm = scoreMeta(sc);
-        const isNew = it.id === state.highlightId ? 'just-added' : '';
-        return `
-          <article class="idea-card ${it.pinned ? 'pinned' : ''} ${isNew}">
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <div class="card-top">
-                <span class="badge b-cat">${esc(t('cats')[it.category] || it.category)}</span>
-                <span class="badge ${sm.cls}">${sc} / 100</span>
-              </div>
-              <h3 class="card-title">${esc(it.title)}</h3>
-              ${it.notes ? `<p class="card-notes">${esc(it.notes)}</p>` : ''}
-              <div class="card-meta">
-                <span>${t('impactLbl')}: ${it.impact}/10</span>
-                <span>${t('effortLbl')}: ${it.effort}/10</span>
-                <span>${fmtDate(it.createdAt)}</span>
-              </div>
-            </div>
-            <div class="card-foot">
-              <select class="status-sel" onchange="changeStatus('${it.id}', this.value)">
-                ${STATUS_KEYS.map(k => `<option value="${k}" ${it.status === k ? 'selected' : ''}>${t('statuses')[k]}</option>`).join('')}
-              </select>
-              <div class="card-acts">
-                <button type="button" class="icon-btn ${it.pinned ? 'pin-on' : ''}" onclick="togglePin('${it.id}')" title="Pin">📌</button>
-                <button type="button" class="icon-btn" onclick="openEditModal('${it.id}')" title="Edit">✏️</button>
-                <button type="button" class="icon-btn del" onclick="deleteIdea('${it.id}')" title="Delete">🗑️</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('')}</div>`;
-    }
-
-    function onDragStart(id) { state.draggedId = id; }
-    function onDragOver(e, el) { e.preventDefault(); el.classList.add('drag-over'); }
-    function onDragLeave(el) { el.classList.remove('drag-over'); }
-    async function onDrop(e, st, el) {
+    // Install PWA prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      el.classList.remove('drag-over');
-      if (state.draggedId) {
-        await changeStatus(state.draggedId, st);
-        state.draggedId = null;
+      deferredPrompt = e;
+    });
+
+    $('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        $('installModal').classList.add('open');
       }
-    }
+    });
 
-    function renderKanban(container, list) {
-      const isAr = state.lang === 'ar';
-      container.innerHTML = `<div class="kanban-grid">${STATUS_KEYS.map((sk, idx) => {
-        const items = list.filter(i => i.status === sk);
-        const prev = idx > 0 ? STATUS_KEYS[idx - 1] : null;
-        const next = idx < STATUS_KEYS.length - 1 ? STATUS_KEYS[idx + 1] : null;
-        return `
-          <div class="kanban-col" ondragover="onDragOver(event, this)" ondragleave="onDragLeave(this)" ondrop="onDrop(event, '${sk}', this)">
-            <div class="kanban-head">
-              <span>${t('statuses')[sk]}</span>
-              <span class="pill-count">${items.length}</span>
-            </div>
-            ${items.length ? items.map(it => {
-              const sc = calcScore(it.impact, it.effort);
-              const sm = scoreMeta(sc);
-              return `
-                <div class="k-card" draggable="true" ondragstart="onDragStart('${it.id}')">
-                  <div class="card-top">
-                    <span class="badge b-cat">${esc(t('cats')[it.category] || it.category)}</span>
-                    <span class="badge ${sm.cls}">${sc}</span>
-                  </div>
-                  <div style="font-weight:800;font-size:0.88rem;cursor:pointer;" onclick="openEditModal('${it.id}')">${esc(it.title)}</div>
-                  <div class="k-arrows">
-                    ${prev ? `<button type="button" class="arrow-btn" onclick="changeStatus('${it.id}', '${prev}')">${isAr ? '→ ' : '← '}${t('statuses')[prev]}</button>` : '<span></span>'}
-                    ${next ? `<button type="button" class="arrow-btn" onclick="changeStatus('${it.id}', '${next}')">${t('statuses')[next]}${isAr ? ' ←' : ' →'}</button>` : '<span></span>'}
-                  </div>
-                </div>
-              `;
-            }).join('') : `<div style="text-align:center;color:var(--text-dim);font-size:0.78rem;padding:24px 0;">${t('emptyCol')}</div>`}
-          </div>
-        `;
-      }).join('')}</div>`;
-    }
+    $('closeModalBtn').addEventListener('click', () => $('installModal').classList.remove('open'));
+    $('installModal').addEventListener('click', (e) => {
+      if (e.target === $('installModal')) $('installModal').classList.remove('open');
+    });
 
-    function renderMatrix(container, list) {
-      const dots = list.map((it, idx) => {
-        const sc = calcScore(it.impact, it.effort);
-        const sm = scoreMeta(sc);
-        const jx = ((idx % 3) - 1) * 1.4;
-        const jy = ((Math.floor(idx / 3) % 3) - 1) * 1.4;
-        // X = Effort (1 left -> 10 right), Y = Impact (1 bottom -> 10 top)
-        const leftPct = Math.min(93, Math.max(7, 8 + ((it.effort - 1) / 9) * 84 + jx));
-        const bottomPct = Math.min(93, Math.max(7, 8 + ((it.impact - 1) / 9) * 84 + jy));
-        return `
-          <button type="button" class="dot" style="left:${leftPct}%;bottom:${bottomPct}%;background:${sm.color};" onclick="openEditModal('${it.id}')">
-            ${sc}
-            <span class="dot-tip">${esc(it.title)} (${sc}/100)</span>
-          </button>
-        `;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="matrix-wrap">
-          <h2 style="font-size:0.98rem;font-weight:800;">${t('matrixTitle')}</h2>
-          <p style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">${t('matrixSub')}</p>
-          <div class="matrix-box">
-            <div class="quads">
-              <div class="quad q-win"><span class="q-lbl">${t('qWin')}</span></div>
-              <div class="quad q-major"><span class="q-lbl">${t('qMajor')}</span></div>
-              <div class="quad q-fill"><span class="q-lbl">${t('qFill')}</span></div>
-              <div class="quad q-skip"><span class="q-lbl">${t('qSkip')}</span></div>
-            </div>
-            ${dots}
-          </div>
-          <div class="matrix-axes">
-            <span>${t('axisY')}</span>
-            <span>${t('axisX')}</span>
-          </div>
-        </div>
-      `;
-    }
-
-    /* =========================================================================
-       9. EXPORT / IMPORT (JSON & MARKDOWN)
-       ========================================================================= */
-    function downloadFile(name, content, mime) {
+    // Export / Import
+    function downloadFile(filename, content, mime) {
       const blob = new Blob([content], { type: mime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = name;
-      document.body.appendChild(a);
+      a.download = filename;
       a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function exportJSON() {
-      downloadFile('wamda-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(state.ideas, null, 2), 'application/json');
-      showToast(t('exportJsonToast'));
-    }
+    $('exportJsonBtn').addEventListener('click', () => {
+      downloadFile('wamda-backup.json', JSON.stringify(ideas, null, 2), 'application/json');
+    });
 
-    function exportMarkdown() {
-      const md = '# Wamda — ومضة\n\n' + state.ideas.map(i => {
-        const sc = calcScore(i.impact, i.effort);
-        return `## ${i.title}\n- **${t('catLbl')}:** ${t('cats')[i.category] || i.category} | **${t('lblStatus')}:** ${t('statuses')[i.status] || i.status} | **Score:** ${sc}/100\n${i.notes ? '\n' + i.notes + '\n' : ''}\n---`;
-      }).join('\n\n');
-      downloadFile('wamda-ideas.md', md, 'text/markdown;charset=utf-8');
-      showToast(t('exportMdToast'));
-    }
+    $('exportMdBtn').addEventListener('click', () => {
+      const md = ideas.map(i => `## ${i.title} (${i.score}/100)\n- Category: ${i.category} | Status: ${i.status}\n${i.desc ? '\n' + i.desc + '\n' : ''}`).join('\n---\n\n');
+      downloadFile('wamda-ideas.md', md, 'text/markdown');
+    });
 
-    function importJSON(e) {
+    $('importJsonBtn').addEventListener('click', () => $('importFile').click());
+    $('importFile').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid');
-          state.ideas = parsed;
-          await StorageEngine.saveAll(state.ideas);
-          render();
-          showToast(t('importOk'));
-        } catch (err) {
-          showToast(t('importErr'));
+      try {
+        const imported = JSON.parse(await file.text());
+        if (Array.isArray(imported)) {
+          for (const item of imported) {
+            if (item && item.title) {
+              if (!item.id) item.id = 'id_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+              await persistIdea(item);
+            }
+          }
+          await loadIdeas();
+          showToast(I18N[lang].importedToast);
         }
-      };
-      reader.readAsText(file);
+      } catch {}
       e.target.value = '';
-    }
+    });
 
-    /* =========================================================================
-       10. BOOTSTRAP
-       ========================================================================= */
-    async function init() {
-      setupPWA();
-      await StorageEngine.init();
-      const prefs = StorageEngine.readPrefs();
-      state.lang = prefs.lang === 'fr' ? 'fr' : 'ar';
-      state.theme = prefs.theme === 'light' ? 'light' : 'dark';
+    window.addEventListener('online', updateNetworkUI);
+    window.addEventListener('offline', updateNetworkUI);
 
-      const stored = await StorageEngine.getAll();
-      if (stored.length > 0) {
-        state.ideas = stored;
-      } else if (!prefs.seeded) {
-        state.ideas = JSON.parse(JSON.stringify(SEED_IDEAS));
-        await StorageEngine.saveAll(state.ideas);
-        StorageEngine.savePrefs({ seeded: true });
-      }
-
-      applyTheme();
-      updateLiveScore();
-      applyLanguage();
-
-      window.addEventListener('online', updateStatusBadges);
-      window.addEventListener('offline', updateStatusBadges);
-      document.getElementById('idea-title').addEventListener('input', () => {
-        document.getElementById('capture-err').classList.remove('show');
-        document.getElementById('idea-title').classList.remove('err');
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-          closeModal('edit-modal');
-          closeModal('install-modal');
-        }
-      });
-    }
-
-    init();
+    applyLanguage();
+    loadIdeas();
   </script>
 </body>
 </html>
